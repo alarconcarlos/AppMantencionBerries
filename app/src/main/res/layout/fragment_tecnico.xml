@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.tecnico.TecnicoFragment"> <!-- Ajusta el context -->
+
+    <TextView
+        android:id="@+id/textViewTecnicoTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Panel del Técnico"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textViewBienvenidoTecnico"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        tools:text="Bienvenido, [Nombre Técnico]"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewTecnicoTitle" />
+
+    <TextView
+        android:id="@+id/textViewSolicitudesTecnico"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:text="Mis Solicitudes Asignadas/Pendientes:"
+        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewBienvenidoTecnico" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewSolicitudesTecnico"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewSolicitudesTecnico"
+        tools:listitem="@layout/item_reparacion_tecnico" /> <!-- Usaremos un item layout diferente o adaptaremos el existente -->
+
+    <ProgressBar
+        android:id="@+id/progressBarTecnico"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textViewNoSolicitudesTecnico"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No tienes solicitudes asignadas o pendientes."
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/recyclerViewSolicitudesTecnico"
+        app:layout_constraintEnd_toEndOf="@+id/recyclerViewSolicitudesTecnico"
+        app:layout_constraintStart_toStartOf="@+id/recyclerViewSolicitudesTecnico"
+        app:layout_constraintTop_toTopOf="@+id/recyclerViewSolicitudesTecnico" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
